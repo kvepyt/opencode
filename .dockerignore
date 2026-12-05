@@ -1,0 +1,38 @@
+# Git
+.git/
+.gitignore
+.dockerignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+app
+*.test
+
+# Output
+*.out
+
+# Dependencies
+vendor/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+*.pem
+secrets/

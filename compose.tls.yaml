@@ -1,0 +1,8 @@
+services:
+  nginx:
+    ports:
+      - "${LAN_BIND_IP:?set LAN_BIND_IP in .env}:443:443"
+    volumes:
+      - ./nginx/tls.conf:/etc/nginx/conf.d/lan-tls.conf:ro
+      - ./tls/fullchain.pem:/etc/nginx/tls/fullchain.pem:ro
+      - ./tls/privkey.pem:/etc/nginx/tls/privkey.pem:ro

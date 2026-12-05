@@ -1,0 +1,48 @@
+name: dkve-opencode
+services:
+  opencode:
+#    networks:
+#      default: {}
+#      gateway:
+#        aliases: [dkve-opencode]
+
+    image: ghcr.io/anomalyco/opencode:2.3.2
+    container_name: dkve-opencode
+    networks:
+      - gateway
+      - dkve-net
+    user: "${LAB_UID:?run scripts/init.sh}:${LAB_GID:?run scripts/init.sh}"
+    init: true
+    entrypoint: ["/bin/sh", "/lab/start-opencode.sh"]
+    working_dir: /workspace
+    environment:
+      HOME: /opencode-home
+    env_file: ./llm.env
+    secrets:
+      - web_password
+      - llm_api_key
+    volumes:
+      - ./scripts/start-opencode.sh:/lab/start-opencode.sh:ro
+      - ./config:/etc/opencode:ro
+      - ./state:/opencode-home
+      - ./workspace:/workspace
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    restart: unless-stopped
+    logging:
+      driver: none
+
+networks:
+  default: {}
+  gateway:
+    external: true
+    name: proxy-net
+  dkve-net:
+    external: true
+    name: dkve-net
+
+secrets:
+  web_password:
+    file: ./secrets/web_password
+  llm_api_key:
+    file: ./secrets/llm_api_key

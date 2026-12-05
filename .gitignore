@@ -1,0 +1,10 @@
+.env
+llm.env
+/secrets/
+/tls/
+/state/
+/workspace/*
+!/workspace/example.txt
+__pycache__/
+/mock/
+/nginx/

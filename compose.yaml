@@ -1,16 +1,9 @@
 name: dkve-opencode
 services:
   opencode:
-#    networks:
-#      default: {}
-#      gateway:
-#        aliases: [dkve-opencode]
-
     image: ghcr.io/anomalyco/opencode:2.3.2
     container_name: dkve-opencode
-    networks:
-      - gateway
-      - dkve-net
+    networks: [owner]
     user: "${LAB_UID:?run scripts/init.sh}:${LAB_GID:?run scripts/init.sh}"
     init: true
     entrypoint: ["/bin/sh", "/lab/start-opencode.sh"]
@@ -34,10 +27,7 @@ services:
 
 networks:
   default: {}
-  gateway:
-    external: true
-    name: proxy-net
-  dkve-net:
+  owner:
     external: true
     name: dkve-net
 
